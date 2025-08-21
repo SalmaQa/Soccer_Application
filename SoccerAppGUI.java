@@ -143,8 +143,18 @@ public class SoccerAppGUI extends JFrame {
         String numberText = playerNumberField.getText().trim();
         String position = playerPositionField.getText().trim();
 
+        if (!name.matches("[a-zA-Z ]+")) {
+            JOptionPane.showMessageDialog(this, "Player name must contain letters only.", "Input Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+
         if (name.isEmpty() || numberText.isEmpty() || position.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Please fill all player fields.", "Input Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        if (position.matches("\\d+")) {
+            JOptionPane.showMessageDialog(this, "Position must contain letters (e.g., Goalkeeper, Defender).", "Input Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
 
@@ -156,14 +166,29 @@ public class SoccerAppGUI extends JFrame {
             return;
         }
 
+        if (number < 1 || number > 99) {
+            JOptionPane.showMessageDialog(this, "Player number must be between 1 and 99.", "Input Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
         Player p = new Player(name, number, position);
         if (teamSelect.getSelectedIndex() == 0) {
+            if (team1Players.size() >= 11) {
+                JOptionPane.showMessageDialog(this, "Team 1 already has 11 players.", "Limit Reached", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
             team1Players.add(p);
             team1PlayersModel.addElement(formatPlayer(p));
         } else {
+            if (team2Players.size() >= 11) {
+                JOptionPane.showMessageDialog(this, "Team 2 already has 11 players.", "Limit Reached", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
             team2Players.add(p);
             team2PlayersModel.addElement(formatPlayer(p));
         }
+
+
 
         playerNameField.setText("");
         playerNumberField.setText("");
@@ -174,6 +199,19 @@ public class SoccerAppGUI extends JFrame {
     private void onPlayMatch(ActionEvent e) {
         String t1Name = team1NameField.getText().trim();
         String t2Name = team2NameField.getText().trim();
+
+        if (!t1Name.matches("[a-zA-Z ]+") || !t2Name.matches("[a-zA-Z ]+")) {
+            JOptionPane.showMessageDialog(this, "Team names must contain letters only.", "Input Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        if (team1Players.size() < 7 || team2Players.size() < 7) {
+            JOptionPane.showMessageDialog(this, "Each team must have at least 7 players to play.", "Input Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+
+
         if (t1Name.isEmpty() || t2Name.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Please enter both team names.", "Input Error", JOptionPane.ERROR_MESSAGE);
             return;
@@ -223,7 +261,11 @@ public class SoccerAppGUI extends JFrame {
             return;
         }
         try (FileWriter writer = new FileWriter("results.txt", true)) {
-            writer.write(String.format("%s %d - %d %s\n", t1Name, g1, g2, t2Name));
+
+            writer.write(new java.util.Date() + " - " + t1Name + " " + g1 + " - " + g2 + " " + t2Name + "\n");
+
+
+
             JOptionPane.showMessageDialog(this, "Result saved to results.txt");
         } catch (IOException ex) {
             JOptionPane.showMessageDialog(this, "Error saving: " + ex.getMessage(), "IO Error", JOptionPane.ERROR_MESSAGE);

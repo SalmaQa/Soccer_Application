@@ -38,9 +38,9 @@ public class Main {
         String team1Name = scanner.nextLine();
         Team team1 = new Team(team1Name, 0);
 
-        System.out.print("Enter number of players for " + team1Name + ": ");
-        int numPlayers1 = scanner.nextInt();
-        scanner.nextLine();
+
+        int numPlayers1 = 11;
+        System.out.println(team1Name + " must have exactly 11 players.");
         for (int i = 0; i < numPlayers1; i++) {
             System.out.print("Enter player " + (i + 1) + " name: ");
             String playerName = scanner.nextLine();
@@ -53,13 +53,13 @@ public class Main {
         }
 
 
+
         System.out.print("Enter name for Team 2: ");
         String team2Name = scanner.nextLine();
         Team team2 = new Team(team2Name, 0);
 
-        System.out.print("Enter number of players for " + team2Name + ": ");
-        int numPlayers2 = scanner.nextInt();
-        scanner.nextLine();
+        int numPlayers2 = 11;
+        System.out.println(team2Name + " must have exactly 11 players.");
         for (int i = 0; i < numPlayers2; i++) {
             System.out.print("Enter player " + (i + 1) + " name: ");
             String playerName = scanner.nextLine();
@@ -68,8 +68,9 @@ public class Main {
             scanner.nextLine();
             System.out.print("Enter player " + (i + 1) + " position: ");
             String position = scanner.nextLine();
-            team2.addPlayer(new Player(playerName, playerNumber, position));
+            team1.addPlayer(new Player(playerName, playerNumber, position));
         }
+
 
 
        league.addTeam(team1);
